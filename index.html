@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paragraph Unwrap</title>
+<meta name="description" content="Join hard-wrapped lines back into single-line paragraphs, so text re-flows in any window width.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text x=%221%22 y=%2213%22 font-size=%2214%22>&#182;</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="head">
+  <h1>Paragraph Unwrap</h1>
+  <p>Removes the hard line breaks inside paragraphs so each paragraph becomes one long line. Blank lines between paragraphs are kept.</p>
+</header>
+
+<div class="options">
+  <label><input type="checkbox" id="optLists" checked> Keep bullets &amp; numbered lines on their own line</label>
+  <label><input type="checkbox" id="optHyphen"> Rejoin words split by a hyphen at line end</label>
+</div>
+
+<main class="panels">
+  <section class="panel">
+    <div class="panel-head">
+      <label for="input">Pasted text</label>
+      <button type="button" id="clearBtn" class="btn">Clear</button>
+    </div>
+    <textarea id="input" spellcheck="false" placeholder="Paste your text here…"></textarea>
+    <p class="meta" id="inMeta">0 chars &middot; 0 words &middot; 0 lines</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <label for="output">Unwrapped text</label>
+      <button type="button" id="copyBtn" class="btn primary">Copy</button>
+    </div>
+    <textarea id="output" spellcheck="false" readonly placeholder="Result appears here as you type."></textarea>
+    <p class="meta" id="outMeta">0 chars &middot; 0 words &middot; 0 lines</p>
+  </section>
+</main>
+
+<footer class="foot">Everything runs in your browser — nothing is uploaded.</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
