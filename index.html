@@ -10,17 +10,28 @@
 </head>
 <body>
 
+<nav class="tabs">
+  <button type="button" class="tab is-active" data-view="unwrap">&#182; Paragraph Unwrap</button>
+  <button type="button" class="tab" data-view="diff">&#177; Diff Checker</button>
+</nav>
+
 <header class="head">
-  <h1>Paragraph Unwrap</h1>
-  <p>Removes the hard line breaks inside paragraphs so each paragraph becomes one long line. Blank lines between paragraphs are kept.</p>
+  <div id="headUnwrap">
+    <h1>Paragraph Unwrap</h1>
+    <p>Removes the hard line breaks inside paragraphs so each paragraph becomes one long line. Blank lines between paragraphs are kept.</p>
+  </div>
+  <div id="headDiff" hidden>
+    <h1>Diff Checker</h1>
+    <p>Compares what you wrote against the original, character by character. Spacing, line breaks and letter case are ignored — only real character differences are reported.</p>
+  </div>
 </header>
 
-<div class="options">
+<div class="options" id="unwrapOptions">
   <label><input type="checkbox" id="optLists" checked> Keep bullets &amp; numbered lines on their own line</label>
   <label><input type="checkbox" id="optHyphen"> Rejoin words split by a hyphen at line end</label>
 </div>
 
-<main class="panels">
+<main class="panels" id="unwrapView">
   <section class="panel">
     <div class="panel-head">
       <label for="input">Pasted text</label>
@@ -39,6 +50,48 @@
     <p class="meta" id="outMeta">0 chars &middot; 0 words &middot; 0 lines</p>
   </section>
 </main>
+
+<div id="diffView" hidden>
+  <div class="panels">
+    <section class="panel">
+      <div class="panel-head">
+        <label for="origText">Original text</label>
+        <button type="button" id="origClear" class="btn">Clear</button>
+      </div>
+      <textarea id="origText" class="diff-in" spellcheck="false" placeholder="Paste the original block here…"></textarea>
+      <p class="meta" id="origMeta">0 chars &middot; 0 words &middot; 0 lines</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <label for="userText">What you wrote</label>
+        <button type="button" id="userClear" class="btn">Clear</button>
+      </div>
+      <textarea id="userText" class="diff-in" spellcheck="false" placeholder="Paste what you wrote here…"></textarea>
+      <p class="meta" id="userMeta">0 chars &middot; 0 words &middot; 0 lines</p>
+    </section>
+  </div>
+
+  <div class="diff-bar">
+    <button type="button" id="checkBtn" class="btn primary" title="Ctrl+Enter">Check diff</button>
+    <button type="button" id="diffClear" class="btn">Clear both</button>
+    <span class="summary" id="diffSummary"></span>
+  </div>
+
+  <p class="note" id="diffMsg" hidden></p>
+
+  <section class="panel" id="diffResult" hidden>
+    <div class="panel-head">
+      <label>Your text, checked</label>
+      <span class="legend">
+        <span class="key extra">extra — remove</span>
+        <span class="key missing">missing — add</span>
+      </span>
+    </div>
+    <div class="diff-out" id="diffOut"></div>
+    <ol class="findings" id="findings"></ol>
+  </section>
+</div>
 
 <footer class="foot">Everything runs in your browser — nothing is uploaded.</footer>
 
